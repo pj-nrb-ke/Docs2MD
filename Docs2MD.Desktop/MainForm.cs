@@ -268,6 +268,15 @@ public sealed class MainForm : Form
         root.Controls.Add(logCard, 0, 3);
 
         Log.Sink = AppendLog;
+
+        // Show "What's New" once after an update (or on first run).
+        Shown += (_, _) =>
+        {
+            if (!AppInfo.IsNewVersion()) return;
+            using var whatsNew = new WhatsNewForm();
+            whatsNew.ShowDialog(this);
+            AppInfo.MarkSeen();
+        };
     }
 
     // ── Custom title bar ───────────────────────────────────────────────────
@@ -312,6 +321,17 @@ public sealed class MainForm : Form
         };
         titleLbl.MouseDown += TitleBarDrag;
         left.Controls.Add(titleLbl);
+
+        var versionLbl = new Label
+        {
+            Text = $"v{AppInfo.Version}", AutoSize = true,
+            Font = new Font("Segoe UI", 8.5f),
+            ForeColor = Color.FromArgb(150, 170, 205), BackColor = Navy,
+            Margin = new Padding(6, 18, 0, 0)
+        };
+        versionLbl.MouseDown += TitleBarDrag;
+        left.Controls.Add(versionLbl);
+
         left.MouseDown += TitleBarDrag;
         layout.Controls.Add(left, 0, 0);
 
@@ -379,6 +399,7 @@ public sealed class MainForm : Form
             Btn("🖼  Wireframe Viewer",   Style.Outlined, (_, _) => new WireframeViewerForm().Show(this)),
             Btn("📄  MD Viewer / Export", Style.Outlined, (_, _) => new MdViewerForm().Show(this)),
             Btn("📨  Send To shortcut",   Style.Outlined, (_, _) => ToggleExplorerMenu()),
+            Btn("🆕  What's New",         Style.Text,     (_, _) => new WhatsNewForm().ShowDialog(this)),
         ]);
         bar.Controls.Add(flow);
         return bar;

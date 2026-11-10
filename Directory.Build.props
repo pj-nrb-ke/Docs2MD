@@ -1,0 +1,11 @@
+<Project>
+
+  <!-- Single source of truth for the app version (SemVer MAJOR.MINOR.PATCH).
+       The UI, installer and git tag all read from this one value. -->
+  <PropertyGroup>
+    <Version>2.1.0</Version>
+    <Product>Docs2MD</Product>
+    <Company>Wise &amp; Agile Solutions Limited</Company>
+  </PropertyGroup>
+
+</Project>

@@ -9,8 +9,9 @@
 ; .NET 8 Desktop Runtime first.
 
 #define AppName "Docs2MD"
-#define AppVersion "1.0.0"
 #define AppExe "Docs2MD.exe"
+; Version comes from the built exe (set by Directory.Build.props) — single source of truth.
+#define AppVersion GetVersionNumbersString("..\dist\" + AppExe)
 #define AppPublisher "Wise & Agile Solutions Limited"
 
 [Setup]
